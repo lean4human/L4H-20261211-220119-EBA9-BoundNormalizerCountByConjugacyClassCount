@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The function is defined at zero as well, though the whole group as a normalizer ensures that this input is never used.",
+      "clause": "uniform-group-bound",
+      "conclusion": "A single choice of the function must give a valid inequality for every eligible group with the same input count.",
+      "definitions": "The input describes the number of normalizer conjugacy classes, and the output is a natural number used as an upper bound.",
+      "dependencies": "The carrier is taken in Lean’s fixed Type universe with Mathlib’s Group instance. No finiteness typeclass restricts it.",
+      "hypotheses": "The universal part is conditional on the normalizer condition and finiteness of the quotient of normalizers.",
+      "nonvacuity": "The trivial group is eligible and forces the value at one to be at least one.",
+      "quantifiers": "The existential quantifier on the function precedes the universal quantifier on the carrier and its group instance.",
+      "scope_and_credit": "The uniform bound is the first part of Question Three dot Two of the four authors’ 2010 paper. The finite prime-power question follows separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The top subgroup occurs as its own normalizer. In an abelian group every witness subgroup yields this same top value.",
+      "clause": "distinct-normalizer-count",
+      "conclusion": "The cardinal of this subtype counts the distinct values and forms the left side of the bound.",
+      "definitions": "The subtype stores the normalizer subgroup with a proposition asserting membership in the range. Subgroups with the same normalizer give the same value.",
+      "dependencies": "Mathlib supplies Subgroup.normalizer on the carrier subset. The subtype equality uses equality of the subgroup values.",
+      "hypotheses": "The witness subgroup ranges over all subgroups, including the whole group. The normalizer condition is a separate premise about proper subgroups.",
+      "nonvacuity": "The subtype is inhabited in every group by the normalizer of the top subgroup.",
+      "quantifiers": "Each subgroup value belongs to the subtype if some subgroup of the group has that value as its normalizer.",
+      "scope_and_credit": "The count comes from the introduction on printed page 1170, with the whole group explicitly counted in the proof of Theorem Two dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity conjugation gives reflexivity, inverses give symmetry, and multiplication composes conjugations. The class of the top subgroup is a singleton.",
+      "clause": "inner-conjugacy-classes",
+      "conclusion": "Taking the quotient identifies values within a conjugacy class. Its finite cardinal provides the sole input to the bound.",
+      "definitions": "The membership equivalence says the second subgroup is the conjugate of the first. Conjugation is invertible, so this quotient counts exactly the inner conjugacy classes.",
+      "dependencies": "Lean’s Quot uses the generated equivalence, which here is precisely the given relation because inner conjugacy is already an equivalence.",
+      "hypotheses": "The objects in the relation are already subgroup normalizers. Conjugating a normalizer gives the normalizer of the conjugated witness subgroup.",
+      "nonvacuity": "Every normalizer maps to a class in the quotient. In particular the image of the top subgroup supplies a class in every group.",
+      "quantifiers": "For each pair of normalizer subgroups the relation requires one group element that works for every tested element.",
+      "scope_and_credit": "The authors define this count in their introduction on printed page 1170. The quotient is of subgroups that arise as normalizers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The top subgroup is exempt from strict containment and still occurs as a normalizer in the counted family.",
+      "clause": "normalizer-condition",
+      "conclusion": "This premise qualifies the group for the count bound. It keeps the strict containment direction from the subgroup to its normalizer.",
+      "definitions": "A subgroup already lies below the top in the inclusion order, so differing from top is equivalent to being proper. The comparison with its normalizer is strict inclusion.",
+      "dependencies": "The order on Mathlib’s Subgroup is inclusion, and the normalizer is taken in the current ambient group.",
+      "hypotheses": "The paper requires the full normalizer condition, including all proper subgroups of any infinite group in the scope.",
+      "nonvacuity": "Abelian groups satisfy the premise because the normalizer of every proper subgroup is the whole group.",
+      "quantifiers": "The condition is universal in the subgroup and required whenever the subgroup differs from the top subgroup.",
+      "scope_and_credit": "The definition is the displayed normalizer condition in the introduction on printed page 1170 and is invoked verbatim in Question Three dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The class count is positive because the top subgroup is always a normalizer. Infinite class quotients lie outside the premise.",
+      "clause": "finite-class-hypothesis",
+      "conclusion": "Under the premise the natural cardinal of the quotient is its actual size, and this size is passed to the bound function.",
+      "definitions": "The Finite predicate is applied to the quotient carrier that has one member per conjugacy class of normalizer subgroups.",
+      "dependencies": "Lean’s Finite on the quotient is the hypothesis needed to interpret Nat.card as the actual finite number of classes.",
+      "hypotheses": "The premise is finite class count. The carrier, the normalizer set, and the individual classes have no finiteness assumptions.",
+      "nonvacuity": "An infinite abelian group has a one-element quotient of normalizers, so the premise is meaningful for infinite carriers.",
+      "quantifiers": "Finiteness is checked separately for the normalizer class quotient in every group covered by the function.",
+      "scope_and_credit": "The first part of Question Three dot Two expressly supposes a finite class count in a group satisfying the normalizer condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An infinite family of normalizers cannot satisfy this finite upper bound. The lowest possible class count is one, when the sole class contains just the top subgroup.",
+      "clause": "cardinal-upper-bound",
+      "conclusion": "The comparison bounds the total number of normalizers from above by a finite value determined by the number of conjugacy classes.",
+      "definitions": "The left side is the cardinality of the normalizer subtype. The right side is the finite cardinal obtained from the natural result of the bound function.",
+      "dependencies": "The cardinal comparison and natural-to-cardinal coercion come from Mathlib, as do the two cardinality operations.",
+      "hypotheses": "Class finiteness ensures a faithful natural number input. The left side remains defined even when the family of normalizers is infinite.",
+      "nonvacuity": "For the trivial group the inequality compares one with the function evaluated at one, so the conclusion places a genuine demand on the function.",
+      "quantifiers": "The inequality must hold for every qualifying group using the same function applied to the group’s finite class count.",
+      "scope_and_credit": "The inequality expresses the first part of Question Three dot Two. Question Three dot Three instead bounds the index of the centre under an additional strict-gap premise.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8f5aeac01ce1913e91ab56bd5bc69cbeb644eafa738a6a17074552f85caf1795",
+  "repository": "lean4human/L4H-20261211-220119-EBA9-BoundNormalizerCountByConjugacyClassCount",
+  "reviewer_operation": "site-review-OmKXQ6ZkjTnF55M69_Oqcqtuv9LU4V2eaflVGtMgjPk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction on printed page 1170 defines the two counts and the normalizer condition. Question Three dot Two on printed page 1173 explicitly gives both hypotheses and asks for a bound depending on the class count. The frozen question and target cover the first question with a uniform natural-valued bound and a cardinal comparison. The finite prime-power follow-up is explicitly posed in the follow-up. The nearby centre-index question, with its extra strict-gap premise, is Question Three dot Three.",
+  "source_digest": "82f3913bac8428918b365ac35185b4b713cfcaa8974de65a15af4ce73265b73b",
+  "target_id": "proposition"
+}

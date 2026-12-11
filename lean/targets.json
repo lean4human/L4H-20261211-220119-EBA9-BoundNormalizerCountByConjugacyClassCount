@@ -24,6 +24,30 @@
           "value": "该问题探索在满足正规化条件的群中，正规化子的共轭类数能否统一控制正规化子总数。"
         }
       },
+      "review": {
+        "boundary_cases": "The whole group is the normalizer of itself and provides at least one class. In an abelian group every normalizer is the whole group, so both counts are one even for an infinite abelian group.",
+        "correspondence": {
+          "conclusion": "A single natural-valued function evaluated at the natural cardinal of the quotient must dominate the cardinal of the normalizer subtype. This entails finiteness of the subtype.",
+          "correspondence": "The order of quantification makes the bound depend only on the class count. The use of a cardinal for the left side preserves the force of the inequality for infinite families of normalizers.",
+          "definitions": "The introduction on printed page 1170 defines both counts and the normalizer condition. The Lean subtype is the range of the subgroup normalizer map, and the quotient identifies its members by inner conjugation.",
+          "hypotheses": "Every proper subgroup must be properly contained in its normalizer, and the quotient of normalizers by conjugation must be finite. Both conditions precede the claimed inequality.",
+          "reviewer": "site-review-OmKXQ6ZkjTnF55M69_Oqcqtuv9LU4V2eaflVGtMgjPk",
+          "scope": "The first question ranges over general groups subject to the two stated conditions. The follow-up asks independently about finite prime-power groups. The centre-index question appears separately on printed page 1174.",
+          "source_statement": "The first question of Question Three dot Two on printed page 1173 asks if the number of distinct subgroup normalizers is bounded by a function of the finite number of their conjugacy classes."
+        },
+        "dependencies": "The target imports Mathlib and uses its subgroup normalizer, quotient finiteness, natural cardinal, and cardinal comparison. It uses no declaration from the nearby Trureturing centre-index refutation.",
+        "domains": "The Lean carrier is Type with a Group instance, with no carrier finiteness restriction. All subgroups occur as possible inputs to the normalizer, and the bound takes and returns natural numbers.",
+        "evidence": {
+          "audit_sha256": "1e080dd4675d4e8932c798b673ef923643f0e8ba5d7ff41022ba45f4ee287b79",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8f5aeac01ce1913e91ab56bd5bc69cbeb644eafa738a6a17074552f85caf1795"
+        },
+        "nonvacuity": "The trivial group and infinite abelian groups meet the two premises. Finiteness of the quotient places no finiteness requirement on the carrier or on any individual class in the definition.",
+        "preparer": "site-publication-e6440250510c679871f1d3ca30e2a49bbeb21090",
+        "reviewer": "site-review-OmKXQ6ZkjTnF55M69_Oqcqtuv9LU4V2eaflVGtMgjPk",
+        "source_sha256": "82f3913bac8428918b365ac35185b4b713cfcaa8974de65a15af4ce73265b73b",
+        "target_digest": "bb5d6706ed1408d716d4eaaaa71971263a20e1bdf5510d581f2e371fd6af3b2f"
+      },
       "source": {
         "authors": [
           "Leire Legarreta",
@@ -37,7 +61,7 @@
         "revision": "e6440250510c679871f1d3ca30e2a49bbeb21090",
         "sha256": "82f3913bac8428918b365ac35185b4b713cfcaa8974de65a15af4ce73265b73b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bb5d6706ed1408d716d4eaaaa71971263a20e1bdf5510d581f2e371fd6af3b2f"
     }
   }

@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a single function $B\\colon\\mathbb{N}\\to\\mathbb{N}$ such that every group $G$",
+      "id": "uniform-group-bound",
+      "lean_fragment": "∃ bound : ℕ → ℕ,\n    ∀ (G : Type) [Group G],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The count $s(G)$ ranges over the distinct subgroups $N_G(H)$ for all $H\\le G$, including $N_G(G)=G$.",
+      "id": "distinct-normalizer-count",
+      "lean_fragment": "let Normalizers := {N : Subgroup G //\n        ∃ H : Subgroup G, Subgroup.normalizer (H : Set G) = N}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $\\omega(G)$ for the number of their conjugacy classes in $G$.",
+      "id": "inner-conjugacy-classes",
+      "lean_fragment": "let NormalizerClasses := Quot (fun A B : Normalizers =>\n        ∃ g : G, ∀ x : G, x ∈ A.1 ↔ g * x * g⁻¹ ∈ B.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalizer condition means that $H<N_G(H)$ for every proper subgroup $H<G$.",
+      "id": "normalizer-condition",
+      "lean_fragment": "(∀ H : Subgroup G, H ≠ ⊤ → H < Subgroup.normalizer (H : Set G))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and having finite $\\omega(G)$ satisfies",
+      "id": "finite-class-hypothesis",
+      "lean_fragment": "Finite NormalizerClasses →\n      Cardinal.mk Normalizers",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfies $s(G)\\le B(\\omega(G))$?",
+      "id": "cardinal-upper-bound",
+      "lean_fragment": "Cardinal.mk Normalizers ≤ (bound (Nat.card NormalizerClasses) : Cardinal)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e6440250510c679871f1d3ca30e2a49bbeb21090",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement makes the bound uniform across groups, counts distinct normalizer subgroups and their classes under conjugation, and uses cardinal comparison to express a finite upper bound even when the group is infinite.",
+      "credit": "Leire Legarreta, Carmela Sica, Maria Tota and Norberto Gavioli posed the first part of Question Three dot Two in their 2010 paper. The same authors gave partial bounds in Theorems Two dot Two and Three dot One.",
+      "motivation": "Conjugation groups distinct subgroup normalizers into classes. The authors obtain bounds for small class counts and ask whether that count alone controls the total whenever the normalizer condition holds.",
+      "statement": "For a group $G$, write $s(G)$ for the number of distinct subgroup normalizers in $G$ and $\\omega(G)$ for the number of their conjugacy classes in $G$. Does there exist a single function $B\\colon\\mathbb{N}\\to\\mathbb{N}$ such that every group $G$ satisfying the normalizer condition and having finite $\\omega(G)$ satisfies $s(G)\\le B(\\omega(G))$?",
+      "title": "Bounding the number of normalizers by their conjugacy-class count"
+    },
+    "zh": {
+      "contribution": "该形式化把同一个上界函数用于所有满足假设的群，分别计数不同的正规化子及其群内共轭类，并用基数比较表达有限上界，涵盖无限群。",
+      "credit": "Leire Legarreta、Carmela Sica、Maria Tota 和 Norberto Gavioli 在二〇一〇年的论文中提出第三点二问的首问，并在定理二点二和定理三点一中给出了部分上界。",
+      "motivation": "按群内共轭将不同的正规化子分成若干类。原作者在类数较小时给出了上界，进而询问在正规化条件下能否仅用类数控制正规化子总数。",
+      "statement": "对群 $G$，记 $s(G)$ 为其中不同子群正规化子的总数，记 $\\omega(G)$ 为这些正规化子在 $G$ 中的共轭类数。是否存在一个统一函数 $B\\colon\\mathbb{N}\\to\\mathbb{N}$，使每个满足正规化条件且 $\\omega(G)$ 有限的群 $G$ 都满足 $s(G)\\le B(\\omega(G))$？",
+      "title": "按正规化子的共轭类数控制正规化子总数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-220119-EBA9-BoundNormalizerCountByConjugacyClassCount",
+  "review_scope": {
+    "boundary_cases": "The whole group is the normalizer of itself and provides at least one class. In an abelian group every normalizer is the whole group, so both counts are one even for an infinite abelian group.",
+    "correspondence": {
+      "conclusion": "A single natural-valued function evaluated at the natural cardinal of the quotient must dominate the cardinal of the normalizer subtype. This entails finiteness of the subtype.",
+      "correspondence": "The order of quantification makes the bound depend only on the class count. The use of a cardinal for the left side preserves the force of the inequality for infinite families of normalizers.",
+      "definitions": "The introduction on printed page 1170 defines both counts and the normalizer condition. The Lean subtype is the range of the subgroup normalizer map, and the quotient identifies its members by inner conjugation.",
+      "hypotheses": "Every proper subgroup must be properly contained in its normalizer, and the quotient of normalizers by conjugation must be finite. Both conditions precede the claimed inequality.",
+      "reviewer": "site-review-OmKXQ6ZkjTnF55M69_Oqcqtuv9LU4V2eaflVGtMgjPk",
+      "scope": "The first question ranges over general groups subject to the two stated conditions. The follow-up asks independently about finite prime-power groups. The centre-index question appears separately on printed page 1174.",
+      "source_statement": "The first question of Question Three dot Two on printed page 1173 asks if the number of distinct subgroup normalizers is bounded by a function of the finite number of their conjugacy classes."
+    },
+    "dependencies": "The target imports Mathlib and uses its subgroup normalizer, quotient finiteness, natural cardinal, and cardinal comparison. It uses no declaration from the nearby Trureturing centre-index refutation.",
+    "domains": "The Lean carrier is Type with a Group instance, with no carrier finiteness restriction. All subgroups occur as possible inputs to the normalizer, and the bound takes and returns natural numbers.",
+    "nonvacuity": "The trivial group and infinite abelian groups meet the two premises. Finiteness of the quotient places no finiteness requirement on the carrier or on any individual class in the definition.",
+    "preparer": "site-publication-e6440250510c679871f1d3ca30e2a49bbeb21090",
+    "reviewer": "site-review-OmKXQ6ZkjTnF55M69_Oqcqtuv9LU4V2eaflVGtMgjPk",
+    "source_sha256": "82f3913bac8428918b365ac35185b4b713cfcaa8974de65a15af4ce73265b73b",
+    "target_digest": "bb5d6706ed1408d716d4eaaaa71971263a20e1bdf5510d581f2e371fd6af3b2f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Leire Legarreta",
+      "Carmela Sica",
+      "Maria Tota",
+      "Norberto Gavioli"
+    ],
+    "locator": "First question of Question Three dot Two, printed page 1173, PDF page 5.",
+    "path": "README.md",
+    "prior_credit": "Leire Legarreta, Carmela Sica, Maria Tota and Norberto Gavioli posed this question in their 2010 paper. Their Theorem Two dot Two establishes bounds when there are at most four conjugacy classes of normalizers.",
+    "revision": "e6440250510c679871f1d3ca30e2a49bbeb21090",
+    "sha256": "82f3913bac8428918b365ac35185b4b713cfcaa8974de65a15af4ce73265b73b"
+  },
+  "source_digest": "82f3913bac8428918b365ac35185b4b713cfcaa8974de65a15af4ce73265b73b",
+  "sources": {
+    "README.md": {
+      "sha256": "82f3913bac8428918b365ac35185b4b713cfcaa8974de65a15af4ce73265b73b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ bound : ℕ → ℕ,\n    ∀ (G : Type) [Group G],\n      (∀ H : Subgroup G, H ≠ ⊤ → H < Subgroup.normalizer (H : Set G)) →\n      let Normalizers := {N : Subgroup G //\n        ∃ H : Subgroup G, Subgroup.normalizer (H : Set G) = N}\n      let NormalizerClasses := Quot (fun A B : Normalizers =>\n        ∃ g : G, ∀ x : G, x ∈ A.1 ↔ g * x * g⁻¹ ∈ B.1)\n      Finite NormalizerClasses →\n      Cardinal.mk Normalizers ≤ (bound (Nat.card NormalizerClasses) : Cardinal)\n",
+    "state": "preparing",
+    "target_digest": "bb5d6706ed1408d716d4eaaaa71971263a20e1bdf5510d581f2e371fd6af3b2f"
+  },
+  "target_id": "proposition"
+}
