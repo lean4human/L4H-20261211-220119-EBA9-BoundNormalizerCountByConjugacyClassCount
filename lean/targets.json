@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-220119-EBA9-BoundNormalizerCountByConjugacyClassCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a group $G$, write $s(G)$ for the number of distinct subgroup normalizers in $G$ and $\\omega(G)$ for the number of their conjugacy classes in $G$. Does there exist a single function $B\\colon\\mathbb{N}\\to\\mathbb{N}$ such that every group $G$ satisfying the normalizer condition and having finite $\\omega(G)$ satisfies $s(G)\\le B(\\omega(G))$?",
+          "title": "Bounding the number of normalizers by their conjugacy-class count",
+          "value": "The question asks whether the number of conjugacy classes of normalizers gives a uniform finite bound on the total number of normalizers in groups satisfying the normalizer condition."
+        },
+        "zh": {
+          "statement": "对群 $G$，记 $s(G)$ 为其中不同子群正规化子的总数，记 $\\omega(G)$ 为这些正规化子在 $G$ 中的共轭类数。是否存在一个统一函数 $B\\colon\\mathbb{N}\\to\\mathbb{N}$，使每个满足正规化条件且 $\\omega(G)$ 有限的群 $G$ 都满足 $s(G)\\le B(\\omega(G))$？",
+          "title": "按正规化子的共轭类数控制正规化子总数",
+          "value": "该问题探索在满足正规化条件的群中，正规化子的共轭类数能否统一控制正规化子总数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Leire Legarreta",
+          "Carmela Sica",
+          "Maria Tota",
+          "Norberto Gavioli"
+        ],
+        "locator": "First question of Question Three dot Two, printed page 1173, PDF page 5.",
+        "path": "README.md",
+        "prior_credit": "Leire Legarreta, Carmela Sica, Maria Tota and Norberto Gavioli posed this question in their 2010 paper. Their Theorem Two dot Two establishes bounds when there are at most four conjugacy classes of normalizers.",
+        "revision": "e6440250510c679871f1d3ca30e2a49bbeb21090",
+        "sha256": "82f3913bac8428918b365ac35185b4b713cfcaa8974de65a15af4ce73265b73b"
+      },
+      "state": "preparing",
+      "target_digest": "bb5d6706ed1408d716d4eaaaa71971263a20e1bdf5510d581f2e371fd6af3b2f"
+    }
+  }
 }
